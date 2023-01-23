@@ -1,10 +1,17 @@
-## Table Of Contents
+<details>
+    <summary><h3>Table Of Contents</h3></summary>
+    <div>
+
 - [Client](#linelibclient)
   - [Parameters](#client---parameters)
     - [Client Options](#%EF%B8%8F-client-options)
   - [Attributes](#client---attributes)
   - [Methods](#client---methods)
     - [createEvents](#clientcreateevents)
+
+    </div>
+</details>
+
 
 # linelib.Client
 ```py
