@@ -1,22 +1,13 @@
 <details>
-    <summary><h3>Table Of Contents</h3></summary>
-    <div>
+<summary>
+  <h2><code>linelib.Client</code></h2>
+  <p>The Linelib Client with event handler features — all controlled by you!</p>
+</summary>
+<div>
 
-- [Client](#linelibclient)
-  - [Parameters](#client---parameters)
-    - [Client Options](#%EF%B8%8F-client-options)
-  - [Attributes](#client---attributes)
-  - [Methods](#client---methods)
-    - [createEvents](#clientcreateevents)
-
-    </div>
-</details>
-
-***
-
-# linelib.Client
+# Client
 ```py
-class linelib.Client(
+class Client(
     self,
     channel_secret: str,
     channel_access_token: str,
@@ -203,10 +194,10 @@ def Client.run(
 Runs the LINE bot.
 
 #### Client.run - Parameters
-| parameter | type  | default | description                                                       |
-|-----------|-------|---------|-------------------------------------------------------------------|
-| *args     | `Any` | `()`    | Meaningless. This does not do anything here.                      |
-| **options | `Any` | `{}`    | Configure run options. See [Client Options →](#⚙️-client-options)|
+| parameter | type  | default | description                                                             |
+|-----------|-------|---------|-------------------------------------------------------------------------|
+| *args     | `Any` | `()`    | Meaningless. This does not do anything here.                            |
+| **options | `Any` | `{}`    | Configure run options. See [Client Options →](#%EF%B8%8F-client-options)|
 
 #### ⚙️ Client Options
 | option    | type    | description                                      | example                   |
@@ -223,3 +214,6 @@ client = Client(...)
 
 client.run(log_level=logging.ERROR, show_logs=False, threaded=True)
 ```
+
+</div>
+</details>
