@@ -12,6 +12,7 @@
     </div>
 </details>
 
+***
 
 # linelib.Client
 ```py
