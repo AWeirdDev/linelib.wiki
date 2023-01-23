@@ -74,3 +74,9 @@ def emitEvents(
 ) -> None
 ```
 Runs the events inside [`Client._EVENTS`](#client---attributes).
+
+#### Client.emitEvents - Parameters
+| parameter       | type  | default    | description                                  |
+|-----------------|-------|------------|----------------------------------------------|
+| name            | `str` | *required* | The event name.                              |
+| *args, **kwargs | `Any` | `()`, `{}` | Any arguments to add for the event handlers. |
