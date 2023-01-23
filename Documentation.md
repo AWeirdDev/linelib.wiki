@@ -1,5 +1,10 @@
 ## Table Of Contents
 - [Client](#linelibclient)
+  - [Parameters](#client---parameters)
+    - [Client Options](#%EF%B8%8F-client-options)
+  - [Attributes](#client---attributes)
+  - [Methods](#client---methods)
+    - [createEvents](#clientcreateevents)
 
 # linelib.Client
 ```py
