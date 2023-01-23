@@ -16,3 +16,8 @@ linelib.Client(
 | **options            | `Any` | `{}`       | See [Client Options →](#%EF%B8%8F-client-options) |
 
 ## ⚙️ Client Options
+| option    | type    | description                                              | example                   |
+|-----------|---------|----------------------------------------------------------|---------------------------|
+| log_level | `level` | Sets the logger level of Flask.                          | `log_level=logging.ERROR` |
+| show_logs | `bool`  | Show linelib logs?                                       | `show_logs=False`         |
+| *         | `Any`   | Unnamed options for linelib, only for `app.run` options. | `threaded=True`           |
