@@ -198,7 +198,7 @@ def load_cog(
     cog: type
 )
 ```
-Loads a [Cog](#undefined) (extension).
+Loads a [Cog](#commandscog) (extension).
 
 #### Client.load_cog - Parameters
 | parameter | type   | default    | description      |
@@ -273,21 +273,25 @@ constructed <_depends>: Depends
 Represents something depends on the specification.
 
 ### Depends - Methods
+**\_\_bool\_\_**
 ```py
 def __bool__(self) -> bool
 ```
 Returns `False`.
 
+**\_\_repr\_\_**
 ```py
 def __repr__(self) -> str
 ```
 Returns `"It Depends."`
 
+**\_\_hash\_\_**
 ```py
 def __hash__(self) -> int
 ```
 Returns `0`.
 
+**\_\_getitem\_\_**
 ```py
 def __getitem__(self, k) -> Any
 ```
@@ -324,7 +328,7 @@ The above represents an `__init__` method, which is not recommended using until 
 
 [⚙️ Methods →](#cog__init_subclass__)
 
-### Cog.__init_subclass__
+### Cog.\_\_init_subclass\_\_
 ```py
 def __init_subclass__(cls) -> None
 ```
