@@ -1,9 +1,9 @@
 ## Table Of Contents
 Just skip to the part where you want to get started.
-| Topic                         | Description                     |
-|-------------------------------|---------------------------------|
-| [Client](#client)             | Represents a LINE Official A... |
-| [linelib.ext](#linelibext)    | External tools for bot appli... |
+| Topic                         | Description                       |
+|-------------------------------|-----------------------------------|
+| [Client](#client)             | Represents a LINE Official Acc... |
+| [linelib.ext](#linelibext)    | External tools for bot applica... |
 
 # Client
 ```py
@@ -299,4 +299,99 @@ from linelib.ext import Depends
 
 def my_function(arg: Depends[str] = None):
   pass
+```
+## commands
+```py
+from linelib.ext import commands
+```
+`commands` module.
+
+### commands.VALID_TYPES
+```py
+VALID_TYPES: list[type]
+```
+An array of valid typings for cog command arguments.
+
+### commands.Cog
+```py
+class Cog(self)
+```
+Represents a command cog. 
+
+The above represents an `__init__` method, which is not recommended using until you've constructed with [`__init_subclass__`](#cog__init_subclass__).
+
+[📦 Properties →](#commandscog---properties)
+
+[⚙️ Methods →](#cog__init_subclass__)
+
+### Cog.__init_subclass__
+```py
+def __init_subclass__(cls) -> None
+```
+Subclass initialization (highly recommended). This gathers valid linelib cog commands and store them into [`_ll_COMMANDS` →](#commandscog---properties) for further usage.
+
+**Example**
+```py
+from linelib.ext import commands
+
+class MyCog(commands.Cog):
+  ...
+```
+
+### Cog.emit
+```py
+async def emit(self, ctx: type) -> Depends[str]
+```
+Emits the commands inside the cog. (DO NOT TOUCH)
+
+Returns `"all-nf"` (str) if every command name cannot satisfy the condition (command not found).
+
+[See `Depends` for typing →](#depends)
+
+### Cog.not_found
+```py
+async def not_found(self, ctx, command: str) -> Any
+```
+Emits when a command is not found. This coroutine function is overwritable.
+
+**Example**
+```py
+from linelib.ext import commands
+
+class MyCog(commands.Cog):
+  async def not_found(self, ctx, command):
+    await ctx.reply(f"Command '{command}' not found.")
+```
+
+### commands.Cog - Properties
+| properties         | default      | description                                                                                         |
+|--------------------|--------------|-----------------------------------------------------------------------------------------------------|
+| name               | "UnnamedCog" | The name of the cog.                                                                                |
+| show_not_found_log | False        | Whether to show command not found log or not.                                                       |
+| _ll_CONSTRUCTED*   | False        | Identification to check if this cog is constructed when using [`Client.load_cog`](#clientload_cog). |
+| _ll_COMMANDS*      | []           | Temporary list to store commands detected inside a cog class.                                       |
+
+| 📢 Notice         |
+|-------------------|
+| `*`: Do not touch |
+
+
+### commands.String
+```py
+constructed <_str>: String
+```
+Represents any string.
+
+#### commands.String - Methods
+```py
+def __matmul__(self, other) -> Any
+```
+Returns `other`.
+
+#### commands.String - Example
+```py
+from typing import Any
+from linelib.ext import commands
+
+commands.String@Any
 ```
