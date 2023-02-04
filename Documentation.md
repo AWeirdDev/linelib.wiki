@@ -206,7 +206,6 @@ Runs the LINE bot.
 #### Client.run - Parameters
 | parameter | type  | default | description                                                             |
 |-----------|-------|---------|-------------------------------------------------------------------------|
-| *args     | `Any` | `()`    | Meaningless. This does not do anything here.                            |
 | **options | `Any` | `{}`    | Configure run options. See [Client Options →](#%EF%B8%8F-client-options)|
 
 #### ⚙️ Client Options
