@@ -1,10 +1,3 @@
-<details>
-<summary>
-  <h2><code>linelib.Client</code></h2>
-  <p>The Linelib Client with event handler features — all controlled by you!</p>
-</summary>
-<div>
-
 # Client
 ```py
 class Client(
@@ -26,7 +19,6 @@ Represents a LINE Official Account (Client).
 
 ## Client - Example
 ```py
-import logging
 from linelib import Client
 
 client = Client('channel secret', 'channel access token')
@@ -141,11 +133,27 @@ Registers an event handler. See [`Client._VALID_EVENTS`](#client---attributes) t
 
 **Depends: `ctx? None?`**
 
-| event name | argument(s) | type               | description                    |
-|------------|-------------|--------------------|--------------------------------|
-| `ready`    | ❌         | ❌                 | No arguments should be passed. |
-| `text`     | ctx         | `TextMessageEvent` | The text message context.      |
-| `postback` | ctx         | `PostbackEvent`    | The postback context.          |
+| event name          | argument(s) | type                        | description                                                               |
+|---------------------|-------------|-----------------------------|---------------------------------------------------------------------------|
+| `ready`             | ❌         | ❌                          | No arguments should be passed.                                            |
+| `text`              | ctx         | `TextMessageEvent`          | The text message context.                                                 |
+| `postback`          | ctx         | `PostbackEvent`             | The postback context.                                                     |
+| `sticker`           | ctx         | `StickerMessageEvent`       | The sticker message contenxt.                                             |
+| `unsend`            | ctx         | `UnsendEvent`               | Message unsent. (Cannot reply)                                            |
+| `follow`            | ctx         | `FollowEvent`               | A user added your bot as friend or unblocked your bot.                    |
+| `unfollow`          | ctx         | `UnfollowEvent`             | A user blocked your bot.                                                  |
+| `join`              | ctx         | `JoinEvent`                 | Occurs when your bot joins a group chat.                                  |
+| `leave`             | ctx         | `LeaveEvent`                | Occurs when your bot leaves a group chat.                                 |
+| `memberJoined`      | ctx         | `MemberJoinEvent`           | Occurs when a member joins the group chat.                                |
+| `memberLeft`        | ctx         | `MemberLeaveEvent`          | Occurs when a member leaves the group chat.                               |
+| `videoPlayComplete` | ctx         | `VideoViewingCompleteEvent` | The user finishes viewing a video for at least once.                      |
+| `beacon`            | ctx         | `BeaconEvent`               | LINE beacon event (`enter`, `stay`, `banner`)                             |
+| `accountLink`       | ctx         | `AccountLinkEvent`          | The user has linked their LINE account with a provider's service account. |
+| `image`             | ctx         | `ImageMessageEvent`         | The image message context. You can download them.                         |
+| `video`             | ctx         | `VideoMessageEvent`         | The video message context. You can download them.                         |
+| `audio`             | ctx         | `AudioMessageEvent`         | The audio message context. You can download them.                         |
+| `file`              | ctx         | `FileMessageEvent`          | The file message context. You can download them.                          |
+| `location`          | ctx         | `LocationMessageEvent`      | The location event context.                                               |
 
 
 #### Client.event - Example
@@ -214,6 +222,3 @@ client = Client(...)
 
 client.run(log_level=logging.ERROR, show_logs=False, threaded=True)
 ```
-
-</div>
-</details>
