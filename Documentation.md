@@ -107,7 +107,7 @@ client.emitEvents('ready') # no arguments required
 
 ### Client.event
 ```py
-@Client.event(
+@event(
     self,
     listener: str,
     *options
@@ -172,28 +172,30 @@ async def ready(): # any name you want
 async def on_ready(): # on_{EVENT_NAME}
     print("Wow, again -- wow!!")
 
+@client.event('text')
+async def on_text(ctx):
+  await ctx.reply('Good morning!')
+
 client.run(...)
 ```
 
-### Client.request_then
+### Client.load_cog
 ```py
-@modifiable(req=dict)
-def request_then(self, req: dict) -> Any
+def load_cog(
+    self,
+    cog: type
+)
 ```
-This function is overwritable (modifiable). This will be executed once LINELIB receives the webhook event from LINE.
+Loads a [Cog](#undefined) (extension).
 
-### Client.payload_then
-```py
-@modifiable(ctx=type)
-def payload_then(self, ctx) -> Any
-```
-This function is overwritable (modifiable). This will be executed once Linelib has got the context.
-
-> Note: `ready` event is NOT included!
+#### Client.load_cog - Parameters
+| parameter | type   | default    | description      |
+|-----------|--------|------------|------------------|
+| cog       | `type` | *required* | The cog to load. |
 
 ### Client.run
 ```py
-def Client.run(
+def run(
     self,
     *args,
     **options: Any
