@@ -379,6 +379,65 @@ class MyCog(commands.Cog):
 |-------------------|
 | `*`: Do not touch |
 
+## commands.CogCommandWrapper
+```py
+class CogCommandWrapper(
+  self,
+  cmd_name: str,
+  func,
+  rule: CommandRule | _dfr = DEFAULT_RULE
+)
+```
+Represents a cog command.
+
+### CogCommandWrapper - Parameters
+
+| parameters | type                    | default        | description       |
+|------------|-------------------------|----------------|-------------------|
+| cmd_name   | `str`                   | *required*     | Command name.     |
+| func       | `Callable`              | *required*     | Handler function. |
+| rule       | `CommandRule` \| `_dfr` | `DEFAULT_RULE` | Command rules.    |
+
+### CogCommandWrapper.emit
+```py
+async def emit(self, o: Cog, ctx: type) -> Depends[str]
+```
+Event emitting for the handler. Returns `"no"` (str) if this command does not equal to the context. (`ctx.content`)
+
+**DO NOT TOUCH**
+
+[See `Depends` for typing →](#depends)
+
+#### CogCommandWrapper.emit - Parameters
+| parameters | type   | default    | description     |
+|------------|--------|------------|-----------------|
+| o          | `Cog`  | *required* | The Cog itself. |
+| ctx        | `type` | *required* | The context.    |
+
+### CogCommandWrapper.on_error
+```py
+@on_error(
+  self,
+  function: Callable
+)
+```
+Event decorator when an error occurs. 
+
+The handler must be an async (coroutine) function.
+
+**Example**
+```py
+from linelib import commands
+
+class MyCog(commands.Cog):
+  @commands.cog_command() # returns CogCommandWrapper
+  async def my_command(self, ctx):
+    ...
+
+  @my_command.on_error
+  async def my_error_handler(self, ctx, error):
+    print(error)
+```
 
 ### commands.String
 ```py
