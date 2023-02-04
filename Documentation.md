@@ -1,3 +1,10 @@
+## Table Of Contents
+Just skip to the part where you want to get started.
+| Topic                         | Description                     |
+|-------------------------------|---------------------------------|
+| [Client](#client)             | Represents a LINE Official A... |
+| [linelib.ext](#linelibext)    | External tools for bot appli... |
+
 # Client
 ```py
 class Client(
@@ -33,7 +40,10 @@ client = Client('channel secret', 'channel access token')
 - **_EVENTS**[*](#undefined) : `dict`- Saved event handlers.
 - **_VALID_EVENTS**[*](#undefined) : `list` - _Current_ valid events.
 
-> [`*`](#undefined) - These attributes should not be overwritten or deleted by the user.
+| 📢 Notice!                                                                            |
+|----------------------------------------------------------------------------------------|
+| [`*`](#undefined) - These attributes should not be overwritten or deleted by the user. |
+
 
 
 ## Client - Methods
@@ -121,7 +131,9 @@ Registers an event handler. See [`Client._VALID_EVENTS`](#client---attributes) t
 |-----------|------------------------|-----------------------------|-----------------------------------------|
 | listener  | `Union[str, Callable]` | `FUNCTION_NAME_OR_LISTENER` | Listener name or leave blank.           |
 
-> `FUNCTION_NAME_OR_LISTENER` - You can pass in a valid function ([`Client._VALID_EVENTS`](#client---attributes)), or you can leave this blank and let linelib detect your function name. (Prefix: `on_` + Event name)
+| 📖 Reference        |
+|---------------------|
+| `FUNCTION_NAME_OR_LISTENER` - You can pass in a valid function ([`Client._VALID_EVENTS`](#client---attributes)), or you can leave this blank and let linelib detect your function name. (Prefix: `on_` + Event name) |
 
 **Handler Parameters**
 
@@ -222,4 +234,69 @@ from linelib import Client
 client = Client(...)
 
 client.run(log_level=logging.ERROR, show_logs=False, threaded=True)
+```
+
+***
+
+# linelib.ext
+```py
+import linelib.ext
+```
+External tools for bot applications.
+
+## SocialPlugins
+```py
+class SocialPlugins
+```
+The LINE Social Plugins. (extension)
+
+### SocialPlugins.share
+```py
+@staticmethod
+def share(
+  url: str
+) -> str
+```
+Returns a LINE Share Link. This is useful when you want a custom button.
+
+### SocialPlugins.share - Example
+```py
+from linelib.ext import SocialPlugins
+
+print(SocialPlugins.share("https://example.com"))
+```
+
+## Depends
+```py
+constructed <_depends>: Depends
+```
+Represents something depends on the specification.
+
+### Depends - Methods
+```py
+def __bool__(self) -> bool
+```
+Returns `False`.
+
+```py
+def __repr__(self) -> str
+```
+Returns `"It Depends."`
+
+```py
+def __hash__(self) -> int
+```
+Returns `0`.
+
+```py
+def __getitem__(self, k) -> Any
+```
+Returns `k`.
+
+### Depends - Example
+```py
+from linelib.ext import Depends
+
+def my_function(arg: Depends[str] = None):
+  pass
 ```
