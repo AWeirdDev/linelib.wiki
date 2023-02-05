@@ -227,7 +227,7 @@ Runs the LINE bot.
 | show_logs | `bool`  | Show linelib logs?                               | `show_logs=False`         |
 | *         | `Any`   | Unnamed for linelib, only for `app.run` options. | `threaded=True`           |
 
-### Client.run - Example
+#### Client.run - Example
 ```py
 from linelib import Client
 
