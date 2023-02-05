@@ -3,7 +3,7 @@ Just skip to the part where you want to get started.
 | Topic                         | Description                       |
 |-------------------------------|-----------------------------------|
 | [Client](#client)             | Represents a LINE Official Acc... |
-| [linelib.ext](#linelibext)    | External tools for bot applica... |
+| [linelib.ext](#linelibext)    | Extensions for building your bot. |
 
 # Client
 ```py
@@ -242,7 +242,7 @@ client.run(log_level=logging.ERROR, show_logs=False, threaded=True)
 ```py
 import linelib.ext
 ```
-External tools for bot applications.
+Extensions for building your bot.
 
 ## SocialPlugins
 ```py
@@ -421,9 +421,14 @@ Event emitting for the handler. Returns `"no"` (str) if this command does not eq
   function: Callable
 )
 ```
-Event decorator when an error occurs. 
+Event decorator when an error occurs.
 
 The handler must be an async (coroutine) function.
+
+| type       | parameters         | description |
+|----------|--------------------|-------------|
+| @decorator | *                  | You do not need to add anything.|
+| handler    | *self*, ctx, error | `error`: The error message.     |
 
 **Example**
 ```py
@@ -437,6 +442,29 @@ class MyCog(commands.Cog):
   @my_command.on_error
   async def my_error_handler(self, ctx, error):
     print(error)
+```
+
+#### CogCommandWrapper.rule_reject
+```py
+@rule_reject(
+  self,
+  function: Callable
+) -> Callable
+```
+Event decorator once the rule function returned `False`, which represents no pass.
+
+The handler must be an async (coroutine) function.
+
+| type | parameters | description |
+|------|------------|-------------|
+| @decorator | * | You do not need to add anything. |
+| handler | *self*, ctx | The context. |
+
+### commands.cog_command
+```py
+@cog_command(
+
+)
 ```
 
 ### commands.String
