@@ -493,9 +493,9 @@ Represents a command for cogs.
 **@decorator parameters**
 | parameter | type | default | description | example |
 |-----------|------|---------|------------------|---------|
-| * | -- | --   | --      | You need to use named keywords. | -- |
-| name | [String](#commandsstring)@[CogCommandWrapper](#commandscogcommandwrapper) | *required* | `name="hello"` |
-| rule | [CommandRule](#rulecommandrule) | *required* | [See CommandRule](#rulecommandrule) |
+| * | -- | --   | --    | You need to use named keywords. | -- |
+| name | [String](#commandsstring)@[CogCommandWrapper](#commandscogcommandwrapper) | *required* | The command name. | `name="hello"` |
+| rule | [CommandRule](#rulecommandrule) | *required* | Command rule. | [See CommandRule](#rulecommandrule) |
 
 **Handler parameters**
 
