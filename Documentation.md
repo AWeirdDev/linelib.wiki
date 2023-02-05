@@ -150,7 +150,7 @@ Registers an event handler. See [`Client._VALID_EVENTS`](#client---attributes) t
 | `ready`             | ❌         | ❌                          | No arguments should be passed.                                            |
 | `text`              | ctx         | `TextMessageEvent`          | The text message context.                                                 |
 | `postback`          | ctx         | `PostbackEvent`             | The postback context.                                                     |
-| `sticker`           | ctx         | `StickerMessageEvent`       | The sticker message contenxt.                                             |
+| `sticker`           | ctx         | `StickerMessageEvent`       | The sticker message context.                                             |
 | `unsend`            | ctx         | `UnsendEvent`               | Message unsent. (Cannot reply)                                            |
 | `follow`            | ctx         | `FollowEvent`               | A user added your bot as friend or unblocked your bot.                    |
 | `unfollow`          | ctx         | `UnfollowEvent`             | A user blocked your bot.                                                  |
