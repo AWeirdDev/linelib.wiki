@@ -432,7 +432,7 @@ The handler must be an async (coroutine) function.
 
 **Example**
 ```py
-from linelib import commands
+from linelib.ext import commands
 
 class MyCog(commands.Cog):
   @commands.cog_command() # returns CogCommandWrapper
@@ -460,12 +460,44 @@ The handler must be an async (coroutine) function.
 | @decorator | * | You do not need to add anything. |
 | handler | *self*, ctx | The context. |
 
+**Example**
+```py
+from linelib.ext import commands, rule
+
+clas MyCog(commands.Cog):
+  @commands.cog_command(
+    name="hello",
+    rule=rule.CommandRule(
+      rule="cooldown",
+      seconds=10
+    )
+  ) # returns CogCommandWrapper
+  async def hello(self, ctx):
+    ...
+
+  @hello.rule_reject
+  async def rejected(self, ctx):
+    await ctx.reply("Rejected!")
+```
+
 ### commands.cog_command
 ```py
 @cog_command(
-
-)
+  *,
+  name: String@CogCommandWrapper,
+  rule: CommandRule = DEFAULT_RULE
+) -> CogCommandWrapper
 ```
+Represents a command for cogs.
+
+**@decorator parameters**
+| parameter | type | default | description | example |
+|-----------|------|---------|------------------|---------|
+| * | -- | --   | --      | You need to use named keywords. | -- |
+| name | [String](#commandsstring)@[CogCommandWrapper](#commandscogcommandwrapper) | *required* | `name="hello"` |
+| rule | [CommandRule](#rulecommandrule) | *required* | [See CommandRule](#rulecommandrule) |
+
+**Handler parameters**
 
 ### commands.String
 ```py
