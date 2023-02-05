@@ -328,7 +328,7 @@ The above represents an `__init__` method, which is not recommended using until 
 
 [⚙️ Methods →](#cog__init_subclass__)
 
-### Cog.\_\_init_subclass\_\_
+#### Cog.\_\_init_subclass\_\_
 ```py
 def __init_subclass__(cls) -> None
 ```
@@ -342,7 +342,7 @@ class MyCog(commands.Cog):
   ...
 ```
 
-### Cog.emit
+#### Cog.emit
 ```py
 async def emit(self, ctx: type) -> Depends[str]
 ```
@@ -352,7 +352,7 @@ Returns `"all-nf"` (str) if every command name cannot satisfy the condition (com
 
 [See `Depends` for typing →](#depends)
 
-### Cog.not_found
+#### Cog.not_found
 ```py
 async def not_found(self, ctx, command: str) -> Any
 ```
@@ -367,7 +367,7 @@ class MyCog(commands.Cog):
     await ctx.reply(f"Command '{command}' not found.")
 ```
 
-### commands.Cog - Properties
+#### commands.Cog - Properties
 | properties         | default      | description                                                                                         |
 |--------------------|--------------|-----------------------------------------------------------------------------------------------------|
 | name               | "UnnamedCog" | The name of the cog.                                                                                |
@@ -379,7 +379,7 @@ class MyCog(commands.Cog):
 |-------------------|
 | `*`: Do not touch |
 
-## commands.CogCommandWrapper
+### commands.CogCommandWrapper
 ```py
 class CogCommandWrapper(
   self,
@@ -390,7 +390,7 @@ class CogCommandWrapper(
 ```
 Represents a cog command.
 
-### CogCommandWrapper - Parameters
+#### CogCommandWrapper - Parameters
 
 | parameters | type                    | default        | description       |
 |------------|-------------------------|----------------|-------------------|
@@ -398,7 +398,7 @@ Represents a cog command.
 | func       | `Callable`              | *required*     | Handler function. |
 | rule       | `CommandRule` \| `_dfr` | `DEFAULT_RULE` | Command rules.    |
 
-### CogCommandWrapper.emit
+#### CogCommandWrapper.emit
 ```py
 async def emit(self, o: Cog, ctx: type) -> Depends[str]
 ```
@@ -408,13 +408,13 @@ Event emitting for the handler. Returns `"no"` (str) if this command does not eq
 
 [See `Depends` for typing →](#depends)
 
-#### CogCommandWrapper.emit - Parameters
+##### CogCommandWrapper.emit - Parameters
 | parameters | type   | default    | description     |
 |------------|--------|------------|-----------------|
 | o          | `Cog`  | *required* | The Cog itself. |
 | ctx        | `type` | *required* | The context.    |
 
-### CogCommandWrapper.on_error
+#### CogCommandWrapper.on_error
 ```py
 @on_error(
   self,
