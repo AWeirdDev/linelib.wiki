@@ -490,6 +490,8 @@ clas MyCog(commands.Cog):
 ```
 Represents a command for cogs.
 
+> Returns: [CogCommandWrapper](#commandscogcommandwrapper)
+
 **@decorator parameters**
 | parameter | type | default | description | example |
 |-----------|------|---------|------------------|---------|
@@ -498,6 +500,32 @@ Represents a command for cogs.
 | rule | [CommandRule](#rulecommandrule) | *required* | Command rule. | [See CommandRule](#rulecommandrule) |
 
 **Handler parameters**
+| parameter | type | default | description |
+|-----------|------|---------|-------------|
+| *self*    | [Cog](#commandscog)  | *required*  | The cog itself. |
+| ctx       | TextMessageEvent | *required*  | The context.    |
+| *: type   | str \| int \| float \| bool (keywordOnly?) | *optional / assignable* | The command parameter for the user to pass in. |
+
+> [Get to know more about this kind of argument-passing condition!](#typing---asterisk)
+
+**Example**
+```py
+from linelib.ext import commands, rule
+
+class MyCog(commands.Cog):
+  @commands.cog_command(
+    name="hello",
+    rule=rule.CommandRule(
+      rule="cooldown",
+      seconds=5
+    )
+  async def hello(self, ctx, number: int):
+    await ctx.reply(f"Your number was: {number}")
+
+  @hello.rule_reject
+  async def on_cooldown_now(self, ctx):
+    await ctx.send("You are in a cooldown.")
+```
 
 ### commands.String
 ```py
@@ -518,3 +546,19 @@ from linelib.ext import commands
 
 commands.String@Any
 ```
+
+***
+
+# Resources
+Oh, boy! I love resources. They are nice and warm. Yes, no doubt.
+
+**Contents**
+- [Typing](#typing)
+
+## Typing
+Linelib might include some weird, and difficult-understanding typings in the code. 
+
+However, the following descriptions could help you to get along with, or even be a real chad at them.
+
+### Typing - Asterisk
+Linelib has a pretty unique cog command system, inspired by the [discord.py](https://github.com/Rapptz/discord.py) module. However, it seems difficult to understand how it works by the type definition that I mentioned [here](#commandscog_command).
