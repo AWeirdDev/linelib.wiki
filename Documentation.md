@@ -4,6 +4,7 @@ Just skip to the part where you want to get started.
 |-------------------------------|-----------------------------------|
 | [Client](#client)             | Represents a LINE Official Acc... |
 | [linelib.ext](#linelibext)    | Extensions for building your bot. |
+| [Resources](#resources)       | Linelib might include some wei... |
 
 # Client
 ```py
@@ -556,9 +557,96 @@ Oh, boy! I love resources. They are nice and warm. Yes, no doubt.
 - [Typing](#typing)
 
 ## Typing
-Linelib might include some weird, and difficult-understanding typings in the code. 
+Linelib might include some weird, and difficult-to-understand typings in the code. 
 
 However, the following descriptions could help you to get along with, or even be a real chad at them.
 
 ### Typing - Asterisk
 Linelib has a pretty unique cog command system, inspired by the [discord.py](https://github.com/Rapptz/discord.py) module. However, it seems difficult to understand how it works by the type definition that I mentioned [here](#commandscog_command).
+
+This is how the type looks like: `*: type`. The asterisk (\*) represents `Any`, and in this condition it represents any parameters. As well as the `type` represents any type that is available (`int`, `float`, `bool`, `str`).
+
+In addition, `*: type` means that you should add parameters with type annotations to force Linelib convert it into a specific type.
+
+Note that it is also possible to add keyword-only arguments. Keyword-only arguments should only have one, since it represents that any content left on the message (besides previous arguments & command name mentions) will be automatically passed into this single argument. Hard to understand? Let's break it down with a simple example, assuming the command name is `/hi`, and the argument type annotations below:
+
+```py
+# THIS IS NOT A VALID LINELIB CODE
+# DEMONSTRATION PURPOSES ONLY
+async def the_handler(ctx, arg1: int, *, arg2: str):
+  print(type(arg1))
+  print(arg2)
+```
+
+In this example (assuming this code works fine as a command cog), the user-sent messages will end up like this:
+
+```yaml
+User: /hi 10 Good morning, sir!
+```
+
+**The printed output:**
+
+```
+<class 'int'>
+Good morning, sir!
+```
+
+Linelib converted them with the same typing your annotation mentioned. In short, once the user send that message, the following is the result:
+
+```yaml
+ctx: (The context)
+arg1: 10 (int)
+arg2: Good morning, sir! (str)
+```
+
+Let's see another example of **not** using the keyword-only asterisk.
+
+```py
+async def handler_v2(ctx, arg1: int, arg2: str):
+  print(type(arg1))
+  print(arg2)
+```
+
+**Message:**
+```yaml
+User: /hi 10 Good morning, sir!
+```
+
+**The printed output:**
+
+```
+<class 'int'>
+Good
+```
+
+Now it's clear enough. 
+
+The argument `arg2` did not return the value we expected, since we want the full sentence instead of just a single yet funny word.
+
+In conclusion: **The keyword-only asterisk (\*) tells Linelib to put a full sentence into one argument.**
+
+<details>
+  <summary><b>Even Further: What if I add <i>two</i> ke...</b></summary>
+  <p>
+
+**Question: What if I add _two_ keyword-only arguments?**
+
+It seems that it might cause a problem. However, Linelib processes the type annotations BEFORE starting your Bot application:
+
+```py
+Program Start -> Process Arguments -> Process Type Annotations -> Raise An Error if "Multiple" keyword-only Arguments Found
+```
+
+In short: **It is not possible to add two keyword-only arguments in this condition.**
+
+<details>
+  <summary>Even further</summary>
+  <p>
+
+Have *another* question to ask? Feel free to [Ask the Community](https://github.com/AWeirdScratcher/linelib/discussions)!
+
+  </p>
+</details>
+
+  </p>
+</details>
