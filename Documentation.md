@@ -568,7 +568,7 @@ This is how the type looks like: `*: type`. The asterisk (\*) represents `Any`, 
 
 In addition, `*: type` means that you should add parameters with type annotations to force Linelib convert it into a specific type.
 
-Note that it is also possible to add keyword-only arguments. Keyword-only arguments should only have one, since it represents that any content left on the message (besides previous arguments & command name mentions) will be automatically passed into this single argument. Hard to understand? Let's break it down with a simple example, assuming the command name is `/hi`, and the argument type annotations below:
+Note that it is also possible to add keyword-only arguments. Keyword-only arguments should only have one, since it represents that any content left in the message (besides previous arguments & command name mentions) will be automatically passed into this single argument. Hard to understand? Let's break it down with a simple example, assuming the command name is `/hi`, and the argument type annotations below:
 
 ```py
 # THIS IS NOT A VALID LINELIB CODE
@@ -623,13 +623,13 @@ Now it's clear enough.
 
 The argument `arg2` did not return the value we expected, since we want the full sentence instead of just a single yet funny word.
 
-In conclusion: **The keyword-only asterisk (\*) tells Linelib to put a full sentence into one argument.**
+In conclusion: **The keyword-only asterisk (\*) tells Linelib to put a full sentence into one argument, and type annotations force Linelib to convert the type of the original content (str) to the specified type.**
 
-<details>
-  <summary><b>Even Further: What if I add <i>two</i> ke...</b></summary>
-  <p>
+### Even Further...
+Still don't understand? Feel free to take these FAQs as good advice 😎
 
-**Question: What if I add _two_ keyword-only arguments?**
+#### 1: 2 Keyword-only Arguments
+**Question 1: What if I add _two_ keyword-only arguments?**
 
 It seems that it might cause a problem. However, Linelib processes the type annotations BEFORE starting your Bot application:
 
@@ -639,14 +639,51 @@ Program Start -> Process Arguments -> Process Type Annotations -> Raise An Error
 
 In short: **It is not possible to add two keyword-only arguments in this condition.**
 
+#### 4: Custom Types
+**Question 2: What if I use my own type that's not on the list?**
+
+No, it's currently impossible for you to add your own types, since Linelib will raise an error which tells you to use the available types.
+
+If you really hate the default types and would love us to add the feature, please consider [submitting a feature request](https://github.com/AWeirdScratcher/linelib/issues/new/choose).
+
+#### 3: More Examples
+**Question 3: I want more examples!!**
+
+Certainly! If you hate text descriptions like I do, feel free to understand in code 🧠
+
+Note that the following code examples are not valid Linelib cog commands, but you get the idea! 😅
+
+##### Simple Annotation
+```py
+async def drink(ctx, bottles: int):
+  print(f"Drank {bottles} bottles of water.")
+```
+
+##### With Keyword-only Arguments
+
+```py
+async def say(ctx, *, text: str):
+  print(f"The user said: {text}")
+```
+
+##### Default values
+
+```py
+async def eat(ctx, *, reason: str = "No reason provided"):
+  print(f"Eating, reason: {reason}")
+```
+
+##### Advanced
+```py
+async def kick(ctx, times: int, *, reason: str = "No reason provided"):
+  print(f"You kicked someone {times} times. Reason: {reason}")
+```
+
 <details>
-  <summary>Even further</summary>
+  <summary>Still don't get it?</summary>
   <p>
 
 Have *another* question to ask? Feel free to [Ask the Community](https://github.com/AWeirdScratcher/linelib/discussions)!
-
-  </p>
-</details>
 
   </p>
 </details>
