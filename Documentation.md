@@ -325,9 +325,9 @@ Represents a command cog.
 
 The above represents an `__init__` method, which is not recommended using until you've constructed with [`__init_subclass__`](#cog__init_subclass__).
 
-[📦 Properties →](#commandscog---properties)
-
-[⚙️ Methods →](#cog__init_subclass__)
+| Useful Links |
+|--------------|
+| [📦 Properties →](#commandscog---properties)<br />[⚙️ Methods →](#cog__init_subclass__)<br />[✨ Loading Cogs →](#clientload_cog) |
 
 #### Cog.\_\_init_subclass\_\_
 ```py
@@ -546,6 +546,153 @@ from typing import Any
 from linelib.ext import commands
 
 commands.String@Any
+```
+
+## DatabaseTable
+```py
+class DatabaseTable
+```
+A temporary database that helps you to store some information. 
+
+This old method is not recommended.
+
+**Example**
+
+```py
+# run_me.py
+
+from linelib.ext import DatabaseTable as dbt
+
+dbt.test = "My String" 
+dbt.cool = True
+```
+
+```py
+# main.py
+import run_me # runs the 'run_me.py' file
+from linelib.ext import DatabaseTable as dbt
+
+print(dbt.test) # 'My String'
+print(dbt.cool) # True
+```
+
+## rule
+```py
+from linelib.ext import rule
+```
+Rules for cog commands. *New in v2.2*
+
+### rule.VALID_RULES
+```py
+VALID_RULES: dict
+```
+Returns valid rules and the additional arguments that are required.
+
+**Returns:**
+```py
+# RETURN VALUE
+{
+    # RULE          ARGUMENTS
+    "cooldown":     ('seconds',), 
+    "except":       ('users',), 
+    "for":          ('users',),
+    "based.custom": (),
+    "usage_limit":  ('times',)
+}
+```
+
+### rule.DEFAULT_RULE
+```
+constructed <_dfr>: DEFAULT_RULE
+```
+The default rule class. Always returns `True`. (constructed)
+
+**Definition:**
+```py
+class _dfr:
+  def emit(self, *args, **kwargs) -> bool:
+    return True
+```
+
+### rule.CommandRule
+```py
+class CommandRule(
+  self,
+  *,
+  rule: Literal["cooldown", "except", "for", "based.custom", "usage_limit"],
+  **variations
+)
+```
+Represents a command rule. [Example Usage](#commandrule---example)
+
+#### CommandRule - Parameters
+| parameter      | type                       | default    | description                        |
+|----------------|----------------------------|------------|------------------------------------|
+| *              | --                         | --         | Please use keyword-only arguments. |
+| rule           | str                        | *required* | The rule type.                     |
+| \*\*variations | [Depends](#depends)\[Any\] | `{}`       | Additional arguments for the rule. The specification depends on the rule type. |
+
+#### CommandRule - Additional Arguments
+Depending on the rule type, there are several additional arguments you should pass in.
+| rule type | description | argument | argument description | example |
+|-----------|-------------|----------|----------------------|---------|
+| cooldown  | Command cooldown for a user. | seconds: int | Cooldown duration in seconds. | `seconds=10` |
+| except    | Run the command except for someone. | users: list[str] | A list of user IDs to prevent from using. | `users=['id 1', 'id 2']` |
+| for       | Run the command for some people.    | users: list[str] | A list of user IDs that can use this command. | `users=['id 1', 'id 2']` |
+| based.custom | Based on your custom rule.       | Nothing.         | See [Custom Rules](#commandrule---custom-rules). | -- |
+| usage_limit | The user could only use the command for a limited amount of time. | times: int | Limited amount of time. | `times=10` |
+
+#### CommandRule - Custom Rules
+To build a custom rule, it requires the `__init_subclass__` method.
+
+In your custom class, note that it must contain the "handler" function, and it must NOT be a coroutine (async) function.
+
+Your handler must return a `bool` (Boolean).
+
+| return value | description                                                              |
+|--------------|--------------------------------------------------------------------------|
+| True         | The user has passed the your check function, and could use the command.  |
+| False        | The user didn't pass your check function, and could NOT use the command. |
+
+**Example**
+```py
+from linelib.ext import commands, rule
+
+class MyRule(rule.CommandRule):
+  def handler(self, ctx):
+    ... # your code to detect something
+    return True # `True` for passing, `False` for denied!
+
+class MyCog(commands.Cog):
+  @commands.cog_command(
+    name="test",
+    rule=MyRule(
+      rule="based.custom" # required
+    )
+  )
+  async def test_command(self, ctx):
+    ... # rest of your code here
+```
+
+
+#### CommandRule - Example
+```py
+from linelib.ext import rule, commands
+
+class MyCog(commands.Cog):
+  @commands.cog_command(
+    name="hello",
+    rule=rule.CommandRule(
+      rule="cooldown",
+      seconds=10
+    )
+  )
+  async def hello_cmd(self, ctx):
+    await ctx.send("You're not in a cooldown")
+
+  @hello_cmd.rule_reject
+  async def rejected(self, ctx):
+    await ctx.send("The cooldown is 10 seconds")
 ```
 
 ***
