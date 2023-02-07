@@ -481,7 +481,7 @@ clas MyCog(commands.Cog):
     await ctx.reply("Rejected!")
 ```
 
-### commands.cog_command
+#### commands.cog_command
 ```py
 @cog_command(
   *,
