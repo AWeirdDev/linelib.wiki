@@ -528,19 +528,19 @@ class MyCog(commands.Cog):
     await ctx.send("You are in a cooldown.")
 ```
 
-### commands.String
+#### commands.String
 ```py
 constructed <_str>: String
 ```
 Represents any string.
 
-#### commands.String - Methods
+##### commands.String - Methods
 ```py
 def __matmul__(self, other) -> Any
 ```
 Returns `other`.
 
-#### commands.String - Example
+##### commands.String - Example
 ```py
 from typing import Any
 from linelib.ext import commands
