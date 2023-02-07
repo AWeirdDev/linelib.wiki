@@ -4,6 +4,7 @@ Just skip to the part where you want to get started.
 |-------------------------------|-----------------------------------|
 | [Client](#client)             | Represents a LINE Official Acc... |
 | [linelib.ext](#linelibext)    | Extensions for building your bot. |
+| [linelib.notify](#linelibnotify) | The LINE Notify extension.     |
 | [Resources](#resources)       | Linelib might include some wei... |
 
 # Client
@@ -693,6 +694,67 @@ class MyCog(commands.Cog):
   @hello_cmd.rule_reject
   async def rejected(self, ctx):
     await ctx.send("The cooldown is 10 seconds")
+```
+
+***
+
+# linelib.notify
+```py
+import linelib.notify
+```
+The [LINE Notify](https://notify-bot.line.me) extension.
+
+## Notify
+```py
+class Notify(
+  self,
+  access_token: str
+)
+```
+Represents a [LINE Notify](https://notify-bot.line.me) bot.
+
+| Useful Links                                                                                                                           |
+|----------------------------------------------------------------------------------------------------------------------------------------|
+| [📦 Register your service](https://notify-bot.line.me/my/services/)<br />[🔑 Create a token](https://notify-bot.line.me/my/services/) |
+
+**Parameters**
+
+| parameter    | type | default   | description   |
+|--------------|------|-----------|---------------|
+| access_token | str  | *required*| Access token. |
+
+### Notify.notify
+```py
+async def notify(
+  self,
+  messages: str,
+  image_thumbnail: URL = "",
+  image_full_size: URL = "",
+  notification_disabled: bool = False
+)
+```
+Sends a message. Note that this is a coroutine function.
+
+| parameter | type | default    | description           |
+|-----------|------|------------|-----------------------|
+| messages  | str  | *required* | The message content.  |
+| image_thumbnail | str | `""` | The image URL. (small size) |
+| image_full_size | str | `""` | Full size image URL.   |
+| notification_disabled | bool | False | Whether disable the push notification or not. |
+
+#### notify - Example
+```py
+from linelib import Client
+from linelib.notify import Notify
+
+client = Client("channel secret", "channel access token")
+notify_bot = Notify("access token")
+
+@client.event('ready')
+async def ready_event():
+  await notify_bot.notify("Hello, World!")
+
+client.run()
 ```
 
 ***
